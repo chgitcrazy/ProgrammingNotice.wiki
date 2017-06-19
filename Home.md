@@ -5,3 +5,25 @@ Welcome to the ProgrammingNotice wiki!
 
 2.开发过程中的日志记录看似一件非常麻烦的事情，因为这就意味着你开发的时候随时要把日志模块给加上，但是实际的感受是“磨刀不误砍材工”，在开发的起初加了日志模块，对后续的调试和维护代码简直是一个极其有帮助的工具，所以，开发的时候不要怕麻烦，该加的就加；
 
+
+3.“抱着回忆去哭泣”，姜玉阳的歌声潺潺的细腻，在提醒我，“动笔写代码的时候，一定要注意模块化“，怎么理解模块化呢，我没有太过于精辟的解释，写下这段也是旨在提醒自己以后少犯这样的错，不然真的只能”抱着回忆去哭泣“了；一个模块化的代码，从测试的层面讲，那么将不再局限于这个方法到底是用面向对象的语言来写还是用面向过程的语言写，异或用函数式语言去构造；很简单的一个逻辑：测试的时候，你的代码单元可以一下子提取出来进行测试，并对结果的异常与否进行判断，那么这就是所谓的还算core以的代码咯，至于更上层的集中测试，那另有说法，放代码：
+def send_heart_packet(pid,script_file,json_data):
+	url = "http://10.6.14.157/send"
+	req = common.getRequestPost(url,init_varible(pid))
+	if req != None:
+		if req.status_code == 200:
+                           print（“一个对http的返回的解析过程”）	
+试问：这段代码该如何测试呢？
+当然，倒不是说不能写测试用例，要是绞尽脑汁，还是可以写出一个比较破烂的测试用例，但也只能是一个破烂的，拿到其他机器上不一定能运行的测试用例了，很可惜，我就在思考，有时候其实代码并不是自己写的不好，而是当你的代码形成的时候，已经注定了这段代码以后的格局了，怎么会变好呢，变好才怪！！！
+其实稍微一想，如果代码变成如下样子，是不是就清晰多了呢：
+def send_heart_packet(pid,script_file,json_data):
+	url = "http://10.6.14.157/send"
+	req = common.getRequestPost(url,init_varible(pid))
+	if req != None:
+		if req.status_code == 200:
+                       parseResponse(pid, script_file,json_data)    
+
+def parseResponse（pid,script_file,json_data):
+        print（“一个对http的返回的解析过程”）
+瞧，现在测试起来是不是杠杠滴呢，直接对parseResponse这个功能单元进行数据模拟测试就OK了， 完全隔开了http的请求所带来的影响，铭记于心！
+	
