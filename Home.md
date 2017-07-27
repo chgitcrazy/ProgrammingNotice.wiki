@@ -26,4 +26,13 @@ def send_heart_packet(pid,script_file,json_data):
 def parseResponse（pid,script_file,json_data):
         print（“一个对http的返回的解析过程”）
 瞧，现在测试起来是不是杠杠滴呢，直接对parseResponse这个功能单元进行数据模拟测试就OK了， 完全隔开了http的请求所带来的影响，铭记于心！
+
+4.常用的需要在xml文件中转义的字符
+在XML文件里“引号”是需要转义的，现提供XML中常用的转义字符： 
+&lt; < 小于号 
+&gt; > 大于号 
+&amp; & 和 
+&apos; ' 单引号 
+&quot; " 双引号
+没有提到的还希望大家补充哈，今天在配置hibernate和mybatis框架中密码的时候遇到这个问题
 	
